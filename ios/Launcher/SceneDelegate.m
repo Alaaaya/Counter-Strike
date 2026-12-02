@@ -15,7 +15,6 @@ GNU General Public License for more details.
 
 #import "SceneDelegate.h"
 #import "ViewController.h"
-#import "SettingsView.h"
 #import "Game.h"
 #import "Globals.h"
 #import "Alert.h"
@@ -36,21 +35,9 @@ GNU General Public License for more details.
 
 	self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
 	self.gamesController = [[GamesViewController alloc] init];
-	self.settingsController = [[SettingsViewController alloc] init];
 	self.gamesNavController = [[UINavigationController alloc] initWithRootViewController:self.gamesController];
-	self.settingsNavController = [[UINavigationController alloc] initWithRootViewController:self.settingsController];
-		
-	self.gamesController.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Games" image:[UIImage imageNamed:@"gamecontroller.fill"] tag:0];
-	
-	self.settingsController.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Settings" image:[UIImage imageNamed:@"gear"] tag:1];
-	
-	self.tabNavController = [[UITabBarController alloc] init];
-	if (@available(iOS 18.0, *)) {
-		self.tabNavController.traitOverrides.horizontalSizeClass = UIUserInterfaceSizeClassCompact;
-	}
-	[self.tabNavController setViewControllers:@[self.gamesNavController, self.settingsNavController] animated:YES];
-	
-	self.window.rootViewController = self.tabNavController;
+
+	self.window.rootViewController = self.gamesNavController;
 	[self.window makeKeyAndVisible];
 }
 
@@ -135,9 +122,6 @@ extern int (*Host_main)(int, char **, const char *, int, const char*);
 	self.window = nil;
 	self.gamesNavController = nil;
 	self.gamesController = nil;
-	self.settingsNavController = nil;
-	self.settingsController = nil;
-	self.tabNavController = nil;
 			
 	[NSFileManager.defaultManager changeCurrentDirectoryPath:documentsDirctory.path];
 				

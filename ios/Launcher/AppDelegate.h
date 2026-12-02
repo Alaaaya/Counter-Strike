@@ -20,11 +20,8 @@ GNU General Public License for more details.
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 
 @property (strong, nonatomic) UIWindow *window;
-@property (nonatomic) UINavigationController *settingsNavController;
 @property (nonatomic) UINavigationController *gamesNavController;
 @property (strong, nonatomic) GamesViewController * gamesController;
-@property (nonatomic) UIViewController *settingsController;
-@property (nonatomic) UITabBarController *tabNavController;
 
 -(void)runEngine:(__weak Game *)game;
 

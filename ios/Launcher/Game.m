@@ -488,22 +488,78 @@ UIWindow *alertWindow;
 	return self.thumbnailView;
 }
 
-- (UIToolbar*)getViewForToolbar {
-	//bar items
-	UIBarButtonItem *startbutton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"play.fill"] style:UIBarButtonItemStylePlain target:self action:@selector(startGame)];
-	UIBarButtonItem *settingsbutton = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain target:self action:@selector(displaySettings)];
-	UIBarButtonItem *title = [[UIBarButtonItem alloc] initWithTitle:self.gameInfo->title style:UIBarButtonItemStylePlain target:nil action:nil];
-	title.customView.userInteractionEnabled = NO;
-	
-	self.settingsView = [[GameSettings alloc] initWithGame:self];
-	self.thumbnailToolbar = [[UIToolbar alloc] init];
-	self.thumbnailToolbar.translatesAutoresizingMaskIntoConstraints = NO;
-	[self.thumbnailToolbar setItems:@[startbutton, settingsbutton, title] animated:YES];
-	
-	return self.thumbnailToolbar;
+- (UIView*)getViewForBottomBar {
+	if (self.bottomBar)
+		return self.bottomBar;
+
+	// Glass bar pinned to the bottom of the card: title on the left,
+	// settings + a prominent play button on the right.
+	UIView *bar = [[UIView alloc] init];
+	bar.translatesAutoresizingMaskIntoConstraints = NO;
+	bar.clipsToBounds = YES;
+	bar.layer.cornerRadius = 20;
+	bar.layer.maskedCorners = kCALayerMinXMaxYCorner | kCALayerMaxXMaxYCorner;
+
+	UIVisualEffectView *blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleDark]];
+	blur.translatesAutoresizingMaskIntoConstraints = NO;
+	[bar addSubview:blur];
+
+	UILabel *titleLabel = [[UILabel alloc] init];
+	titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+	titleLabel.text = self.gameInfo->title;
+	titleLabel.font = [UIFont boldSystemFontOfSize:18];
+	titleLabel.textColor = UIColor.whiteColor;
+	[bar addSubview:titleLabel];
+
+	UIButton *settingsButton = [UIButton buttonWithType:UIButtonTypeSystem];
+	settingsButton.translatesAutoresizingMaskIntoConstraints = NO;
+	[settingsButton setImage:[UIImage imageNamed:@"gear"] forState:UIControlStateNormal];
+	settingsButton.tintColor = UIColor.whiteColor;
+	settingsButton.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.15];
+	settingsButton.layer.cornerRadius = 20;
+	settingsButton.clipsToBounds = YES;
+	[settingsButton addTarget:self action:@selector(displaySettings) forControlEvents:UIControlEventTouchUpInside];
+	[bar addSubview:settingsButton];
+
+	UIButton *playButton = [UIButton buttonWithType:UIButtonTypeSystem];
+	playButton.translatesAutoresizingMaskIntoConstraints = NO;
+	[playButton setImage:[UIImage imageNamed:@"play.fill"] forState:UIControlStateNormal];
+	playButton.tintColor = UIColor.whiteColor;
+	playButton.backgroundColor = UIColor.systemBlueColor;
+	playButton.layer.cornerRadius = 22;
+	playButton.clipsToBounds = YES;
+	[playButton addTarget:self action:@selector(startGame) forControlEvents:UIControlEventTouchUpInside];
+	[bar addSubview:playButton];
+
+	[NSLayoutConstraint activateConstraints:@[
+		[blur.topAnchor constraintEqualToAnchor:bar.topAnchor],
+		[blur.leadingAnchor constraintEqualToAnchor:bar.leadingAnchor],
+		[blur.trailingAnchor constraintEqualToAnchor:bar.trailingAnchor],
+		[blur.bottomAnchor constraintEqualToAnchor:bar.bottomAnchor],
+
+		[titleLabel.leadingAnchor constraintEqualToAnchor:bar.leadingAnchor constant:16],
+		[titleLabel.centerYAnchor constraintEqualToAnchor:bar.centerYAnchor],
+		[titleLabel.trailingAnchor constraintLessThanOrEqualToAnchor:settingsButton.leadingAnchor constant:-8],
+
+		[settingsButton.widthAnchor constraintEqualToConstant:40],
+		[settingsButton.heightAnchor constraintEqualToConstant:40],
+		[settingsButton.centerYAnchor constraintEqualToAnchor:bar.centerYAnchor],
+		[settingsButton.trailingAnchor constraintEqualToAnchor:playButton.leadingAnchor constant:-10],
+
+		[playButton.widthAnchor constraintEqualToConstant:44],
+		[playButton.heightAnchor constraintEqualToConstant:44],
+		[playButton.centerYAnchor constraintEqualToAnchor:bar.centerYAnchor],
+		[playButton.trailingAnchor constraintEqualToAnchor:bar.trailingAnchor constant:-12],
+	]];
+
+	self.bottomBar = bar;
+	return self.bottomBar;
 }
 
 -(void)displaySettings {
+	if (!self.settingsView)
+		self.settingsView = [[GameSettings alloc] initWithGame:self];
+
 	if (@available(iOS 13, *)) {
 		SceneDelegate * __weak delegate = (SceneDelegate*)UIApplication.sharedApplication.keyWindow.windowScene.delegate;
 		[delegate.gamesNavController pushViewController:self.settingsView animated:YES];

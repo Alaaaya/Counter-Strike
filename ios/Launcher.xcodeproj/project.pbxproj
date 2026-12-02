@@ -317,7 +317,6 @@
 				main.m,
 				PickerDelegate.m,
 				SceneDelegate.m,
-				SettingsView.m,
 				Signing.mm,
 				TableViewTextCell.m,
 				ViewController.m,

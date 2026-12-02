@@ -39,7 +39,7 @@ typedef struct {
 @property(nonatomic) t_gameinfo *gameInfo;
 @property(nonatomic) NSArray<NSString*> *libList;
 @property(nonatomic) UIImageView *thumbnailView;
-@property(nonatomic) UIToolbar *thumbnailToolbar;
+@property(nonatomic) UIView *bottomBar;
 @property(nonatomic) UIImage *thumbnail;
 
 - (instancetype)initWithURL:(NSURL*)url gameInfoPath:(NSString*)infoPat;
@@ -48,7 +48,7 @@ typedef struct {
 - (BOOL)isLoadable;
 
 - (UIImageView*)getViewForThumbnail;
-- (UIToolbar*)getViewForToolbar;
+- (UIView*)getViewForBottomBar;
 
 - (IBAction)startGame;
 - (BOOL)signGame;

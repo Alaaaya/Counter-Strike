@@ -21,9 +21,6 @@ GNU General Public License for more details.
 
 @property (strong, nonatomic) UIWindow * window;
 @property (strong, nonatomic) GamesViewController * gamesController;
-@property (nonatomic) UIViewController *settingsController;
-@property (nonatomic) UINavigationController *settingsNavController;
-@property (nonatomic) UITabBarController *tabNavController;
 @property (nonatomic) UINavigationController *gamesNavController;
 
 - (void)runEngine:(__weak Game *)game;

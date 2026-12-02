@@ -96,12 +96,17 @@ GNU General Public License for more details.
 }
 
 - (void)uiInit {
+	self.title = @"Games";
+	self.navigationController.navigationBar.prefersLargeTitles = YES;
+	self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
+
 	UICollectionViewFlowLayout *layoutFlow = [[UICollectionViewFlowLayout alloc] init];
 	layoutFlow.scrollDirection = UICollectionViewScrollDirectionVertical;
-	layoutFlow.minimumLineSpacing = 20;
+	layoutFlow.minimumLineSpacing = 16;
 	layoutFlow.minimumInteritemSpacing = 0;
+	layoutFlow.sectionInset = UIEdgeInsetsMake(8, 16, 16, 16);
 	layoutFlow.estimatedItemSize = CGSizeZero;
-	
+
 	self.gamesView = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layoutFlow];
 	self.gamesView.delegate = self;
 	self.gamesView.dataSource = self;
@@ -128,19 +133,20 @@ GNU General Public License for more details.
 	
 	Game *game = [self.games objectAtIndex:indexPath.item];
 	UIImageView *view = [game getViewForThumbnail];
-	UIToolbar *toolbar = [game getViewForToolbar];
+	UIView *bottomBar = [game getViewForBottomBar];
 	[cell.contentView addSubview:view];
-	[cell.contentView addSubview:toolbar];
-	
+	[cell.contentView addSubview:bottomBar];
+
 	[NSLayoutConstraint activateConstraints:@[
 		[view.topAnchor constraintEqualToAnchor:cell.topAnchor],
 		[view.leadingAnchor constraintEqualToAnchor:cell.leadingAnchor],
 		[view.trailingAnchor constraintEqualToAnchor:cell.trailingAnchor],
 		[view.bottomAnchor constraintEqualToAnchor:cell.bottomAnchor],
-		
-		[toolbar.leadingAnchor constraintEqualToAnchor:cell.leadingAnchor],
-		[toolbar.trailingAnchor constraintEqualToAnchor:cell.trailingAnchor],
-		[toolbar.bottomAnchor constraintEqualToAnchor:cell.bottomAnchor constant:-12],
+
+		[bottomBar.leadingAnchor constraintEqualToAnchor:cell.leadingAnchor],
+		[bottomBar.trailingAnchor constraintEqualToAnchor:cell.trailingAnchor],
+		[bottomBar.bottomAnchor constraintEqualToAnchor:cell.bottomAnchor],
+		[bottomBar.heightAnchor constraintEqualToConstant:56],
 	]];
 	
 	return cell;
@@ -166,8 +172,9 @@ GNU General Public License for more details.
 }
 
 - (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout*)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {
-	
-	return CGSizeMake(BACKGROUND_WIDTH / 2, BACKGROUND_HEIGHT / 3);
+	UICollectionViewFlowLayout *layout = (UICollectionViewFlowLayout *)collectionViewLayout;
+	CGFloat width = collectionView.bounds.size.width - layout.sectionInset.left - layout.sectionInset.right;
+	return CGSizeMake(width, width / 2);
 }
 
 @end
