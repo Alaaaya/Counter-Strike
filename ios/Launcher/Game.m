@@ -525,7 +525,7 @@ UIWindow *alertWindow;
 	playButton.translatesAutoresizingMaskIntoConstraints = NO;
 	[playButton setImage:[UIImage imageNamed:@"play.fill"] forState:UIControlStateNormal];
 	playButton.tintColor = UIColor.whiteColor;
-	playButton.backgroundColor = UIColor.systemBlueColor;
+	playButton.backgroundColor = [UIColor colorWithRed:0.0 green:0.478 blue:1.0 alpha:1.0]; // iOS 11-safe blue (systemBlueColor needs iOS 13+)
 	playButton.layer.cornerRadius = 22;
 	playButton.clipsToBounds = YES;
 	[playButton addTarget:self action:@selector(startGame) forControlEvents:UIControlEventTouchUpInside];
